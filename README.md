@@ -1,4 +1,6 @@
 # EXPERIMENT--02-INTEFACING-A-DIGITAL-INPUT-TO-ARM-DEVELOPMENT-BOARD
+## Name : GOKUL S
+## Register No: 212224240045
 ## Aim: To Interface a Digital Input  (userpush button  ) to ARM   development board and write a  program to obtain  the data and flash the led  
 ## Components required: STM32 CUBE IDE, ARM IOT development board,  STM programmer tool.
 ## Theory 
@@ -51,13 +53,49 @@ The full form of an ARM is an advanced reduced instruction set computer (RISC) m
 
 
 ## STM 32 CUBE PROGRAM :
+```
+#include "main.h"
 
+GPIO_PinState pb;
+
+void push_button(void);
+
+int main(void)
+{
+    while (1)
+    {
+        push_button();
+    }
+}
+
+void push_button(void)
+{
+    pb = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0);
+
+    if (pb == GPIO_PIN_RESET)
+    {
+        // Button pressed: LED ON
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
+        HAL_Delay(2000);
+
+    }
+    else
+    {
+        // Button released: LED OFF
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+        HAL_Delay(2000);
+
+    }
+}
+```
 
 
 ## Output  :
- 
+ <img width="4080" height="2304" alt="WhatsApp Image 2026-12-02 at 7 20 59 PM" src="https://github.com/user-attachments/assets/5ec06ca8-3df2-4be8-b8f1-5ac2181ac36a" />
+
 ## layout of the circuit 
- 
+ <img width="1917" height="1198" alt="image" src="https://github.com/user-attachments/assets/ac278af1-a1cc-4784-9529-c2b5486263da" />
+
  
 ## Result :
 Interfacing a digital Input (Pushbutton ) with ARM microcontroller based IOT development is executed and the results are verified.
